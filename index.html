@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Hub - Classic Games Collection</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Main Menu -->
+        <div id="main-menu" class="menu-screen">
+            <div class="menu-header">
+                <h1>GAME HUB</h1>
+                <div class="settings-btn" onclick="openSettings()">
+                    <span>⚙️</span>
+                </div>
+            </div>
+            
+            <div class="game-grid">
+                <div class="game-card" onclick="loadGame('tic-tac-toe')">
+                    <div class="game-icon">✕⭕</div>
+                    <h3>Tic-Tac-Toe</h3>
+                    <p>Classic 3x3 grid game</p>
+                </div>
+                
+                <div class="game-card" onclick="loadGame('4-in-a-row')">
+                    <div class="game-icon">🟡🔴🟡🔴</div>
+                    <h3>4 in a Row</h3>
+                    <p>Connect four to win</p>
+                </div>
+                
+                <div class="game-card" onclick="loadGame('snakes-ladders')">
+                    <div class="game-icon">🐍🪜</div>
+                    <h3>Snakes & Ladders</h3>
+                    <p>Race to the finish</p>
+                </div>
+                
+                <div class="game-card" onclick="loadGame('chess')">
+                    <div class="game-icon">♟️</div>
+                    <h3>Chess</h3>
+                    <p>Strategic board game</p>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Select a game to start playing</p>
+            </div>
+        </div>
+
+        <!-- Settings Menu -->
+        <div id="settings-menu" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Settings</h2>
+                    <span class="close-btn" onclick="closeSettings()">&times;</span>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>🎵 Music Volume</h3>
+                    <div class="volume-control">
+                        <input type="range" id="music-volume" min="0" max="100" value="50" oninput="updateMusicVolume()">
+                        <span id="music-value">50%</span>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>🔊 Sound Effects</h3>
+                    <div class="volume-control">
+                        <input type="range" id="sound-volume" min="0" max="100" value="70" oninput="updateSoundVolume()">
+                        <span id="sound-value">70%</span>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>🎨 Theme</h3>
+                    <div class="theme-options">
+                        <button class="theme-btn" onclick="setTheme('light')">Light</button>
+                        <button class="theme-btn" onclick="setTheme('dark')">Dark</button>
+                        <button class="theme-btn" onclick="setTheme('retro')">Retro</button>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button class="btn-primary" onclick="closeSettings()">Save & Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Container -->
+        <div id="game-container"></div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="background-music" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="js/utils.js"></script>
+    <script src="js/game-manager.js"></script>
+    <script src="games/tic-tac-toe/tic-tac-toe.js"></script>
+    <script src="games/4-in-a-row/4-in-a-row.js"></script>
+    <script src="games/snakes-ladders/snakes-ladders.js"></script>
+    <script src="games/chess/chess.js"></script>
+</body>
+</html>
