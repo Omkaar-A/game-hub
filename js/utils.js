@@ -1,7 +1,7 @@
 // Utility Functions
 
 // Game Constants
-const GAMES = {
+window.GAMES = {
     'tic-tac-toe': {
         name: 'Tic-Tac-Toe',
         description: 'Classic 3x3 grid game',
@@ -29,7 +29,7 @@ const GAMES = {
 };
 
 // Settings
-let settings = {
+window.settings = {
     musicVolume: 50,
     soundVolume: 70,
     theme: 'light',
@@ -37,10 +37,10 @@ let settings = {
 };
 
 // DOM Elements
-const mainMenu = document.getElementById('main-menu');
-const gameContainer = document.getElementById('game-container');
-const settingsMenu = document.getElementById('settings-menu');
-const backgroundMusic = document.getElementById('background-music');
+window.mainMenu = document.getElementById('main-menu');
+window.gameContainer = document.getElementById('game-container');
+window.settingsMenu = document.getElementById('settings-menu');
+window.backgroundMusic = document.getElementById('background-music');
 
 // Initialize settings from localStorage
 function initSettings() {

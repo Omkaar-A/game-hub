@@ -1,7 +1,7 @@
 // Game Manager - Handles loading and managing games
 
 // Current game instance
-let currentGameInstance = null;
+window.currentGameInstance = null;
 
 // Load a game
 function loadGame(gameName) {
@@ -14,8 +14,8 @@ function loadGame(gameName) {
     hideGameOver();
     
     // Clean up previous game instance
-    if (currentGameInstance && currentGameInstance.cleanup) {
-        currentGameInstance.cleanup();
+    if (window.currentGameInstance && window.currentGameInstance.cleanup) {
+        window.currentGameInstance.cleanup();
     }
     
     // Load the game script dynamically if not already loaded
@@ -50,7 +50,7 @@ function loadGame(gameName) {
         setTimeout(() => {
             try {
                 if (window[`init${gameName.charAt(0).toUpperCase() + gameName.slice(1)}`]) {
-                    currentGameInstance = window[`init${gameName.charAt(0).toUpperCase() + gameName.slice(1)}`](gameContent);
+                    window.currentGameInstance = window[`init${gameName.charAt(0).toUpperCase() + gameName.slice(1)}`](gameContent);
                 } else {
                     throw new Error(`Game initialization function not found for ${gameName}`);
                 }
@@ -186,6 +186,9 @@ class Game {
     }
 }
 
+// Make Game class globally accessible
+window.Game = Game;
+
 // Bot AI Base Class
 class BotAI {
     constructor(difficulty, game) {
@@ -222,6 +225,9 @@ class BotAI {
         return this.getRandomMove(validMoves);
     }
 }
+
+// Make BotAI class globally accessible
+window.BotAI = BotAI;
 
 // Game Factory
 function createGame(gameName, gameContent) {
