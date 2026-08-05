@@ -44,7 +44,7 @@
 }
 
 body {
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Georgia', serif;
     background: var(--bg-color);
     color: var(--text-color);
     min-height: 100vh;
@@ -329,7 +329,7 @@ body {
     padding: 10px 20px;
     border-radius: var(--border-radius);
     cursor: pointer;
-    font-family: 'Roboto', sans-serif;
+    font-family: 'Georgia', serif;
     font-size: 0.9rem;
     transition: all var(--transition-speed) ease;
 }
