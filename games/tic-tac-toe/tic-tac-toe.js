@@ -22,11 +22,11 @@ class TicTacToeGame extends Game {
             <div class="game-info">
                 <div class="player-info ${this.currentPlayer === 0 ? 'active' : ''}">
                     <h4>Player 1</h4>
-                    <div class="score">✕</div>
+                    <div class="score">X</div>
                 </div>
                 <div class="player-info ${this.currentPlayer === 1 ? 'active' : ''}">
                     <h4>Player 2</h4>
-                    <div class="score">⭕</div>
+                    <div class="score">O</div>
                 </div>
             </div>
             
@@ -74,8 +74,8 @@ class TicTacToeGame extends Game {
         
         // Set up players
         this.players = [
-            { name: 'Player 1', symbol: '✕', isBot: this.mode === '1p' && this.currentPlayer === 0 },
-            { name: this.mode === '1p' ? 'Bot' : 'Player 2', symbol: '⭕', isBot: this.mode === '1p' && this.currentPlayer === 1 }
+            { name: 'Player 1', symbol: 'X', isBot: this.mode === '1p' && this.currentPlayer === 0 },
+            { name: this.mode === '1p' ? 'Bot' : 'Player 2', symbol: 'O', isBot: this.mode === '1p' && this.currentPlayer === 1 }
         ];
         
         // Initialize bot AI
@@ -217,9 +217,9 @@ class TicTacToeGame extends Game {
         cells.forEach((cell, index) => {
             cell.textContent = this.board[index];
             cell.className = 'ttt-cell';
-            if (this.board[index] === '✕') {
+            if (this.board[index] === 'X') {
                 cell.classList.add('x');
-            } else if (this.board[index] === '⭕') {
+            } else if (this.board[index] === 'O') {
                 cell.classList.add('o');
             }
         });

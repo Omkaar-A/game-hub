@@ -601,82 +601,103 @@ body {
 .mb-10 { margin-bottom: 10px; }
 .mb-20 { margin-bottom: 20px; }
 
-/* Tic-Tac-Toe Specific */
+/* Tic-Tac-Toe Specific - Realistic paper look */
 .ttt-board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    gap: 10px;
+    gap: 2px;
     width: 300px;
     height: 300px;
     margin: 0 auto;
+    background: #f5e7d3;
+    padding: 2px;
+    border: 4px solid #8b4513;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
 }
 
 .ttt-cell {
-    background: var(--card-bg);
-    border: 2px solid var(--primary-color);
-    border-radius: var(--border-radius);
+    background: #fff8f0;
+    border: 1px solid #8b4513;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 3rem;
+    font-size: 3.5rem;
     cursor: pointer;
-    transition: all var(--transition-speed) ease;
+    transition: all 0.2s ease;
 }
 
 .ttt-cell:hover {
-    background: var(--primary-color);
-    color: white;
+    background: #fff0d8;
 }
 
 .ttt-cell.x {
-    color: var(--error-color);
+    color: #8b0000;
+    font-weight: bold;
 }
 
 .ttt-cell.o {
-    color: var(--success-color);
+    color: #228b22;
+    font-weight: bold;
 }
 
 .ttt-cell.winning {
-    background: var(--accent-color);
+    background: rgba(255,215,0,0.3);
 }
 
-/* 4 in a Row Specific */
+/* 4 in a Row Specific - Connect 4 plastic look */
 .four-in-a-row-board {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     grid-template-rows: repeat(6, 1fr);
     gap: 5px;
-    width: 400px;
-    height: 350px;
+    width: 420px;
+    height: 360px;
     margin: 0 auto;
+    background: #1a1a2e;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
 }
 
 .four-in-a-row-cell {
-    background: var(--card-bg);
-    border: 2px solid var(--primary-color);
+    background: transparent;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all var(--transition-speed) ease;
+    transition: all 0.2s ease;
+    position: relative;
 }
 
-.four-in-a-row-cell:hover {
-    background: var(--primary-color);
+.four-in-a-row-cell::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, #333, #111);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.four-in-a-row-cell:hover::before {
+    opacity: 0.5;
 }
 
 .four-in-a-row-cell.player1 {
-    background: var(--error-color);
+    background: #ff4444;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5), 0 2px 4px rgba(255,0,0,0.3);
 }
 
 .four-in-a-row-cell.player2 {
-    background: var(--success-color);
+    background: #ffff00;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5), 0 2px 4px rgba(255,255,0,0.3);
 }
 
 .four-in-a-row-cell.winning {
-    box-shadow: 0 0 10px var(--accent-color);
+    box-shadow: 0 0 15px rgba(255,255,255,0.8);
+    transform: scale(1.1);
 }
 
 .four-in-a-row-column {
@@ -686,24 +707,27 @@ body {
 .four-in-a-row-column:hover::before {
     content: '';
     position: absolute;
-    top: -10px;
+    top: -20px;
     left: 50%;
     transform: translateX(-50%);
-    width: 8px;
-    height: 8px;
-    background: var(--accent-color);
+    width: 12px;
+    height: 12px;
+    background: rgba(255,255,255,0.5);
     border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
 }
 
-/* Snakes and Ladders Specific */
+/* Snakes and Ladders Specific - Traditional board game look */
 .snakes-ladders-board {
     position: relative;
     width: 500px;
     height: 500px;
     margin: 0 auto;
-    background: var(--card-bg);
-    border: 2px solid var(--primary-color);
-    border-radius: var(--border-radius);
+    background: linear-gradient(135deg, #8b4513 0%, #a0522d 100%);
+    border: 8px solid #654321;
+    border-radius: 10px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+    overflow: hidden;
 }
 
 .snakes-ladders-cell {
@@ -713,59 +737,82 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--primary-color);
-    font-size: 0.7rem;
+    border: 1px solid #654321;
+    font-size: 0.75rem;
     font-weight: bold;
+    color: #333;
 }
 
 .snakes-ladders-cell.even {
-    background: #f0f0f0;
+    background: #f8e8d8;
 }
 
 .snakes-ladders-cell.odd {
-    background: #e0e0e0;
+    background: #e8d8c8;
 }
 
 .snake {
     position: absolute;
-    width: 10px;
-    height: 40px;
-    background: var(--error-color);
-    border-radius: 5px;
+    width: 12px;
+    height: 45px;
+    background: linear-gradient(180deg, #8b0000 0%, #cc0000 50%, #8b0000 100%);
+    border-radius: 6px;
     z-index: 10;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.snake.head {
+    width: 16px;
+    height: 16px;
+    background: #cc0000;
+    border-radius: 50% 50% 50% 0;
+    position: absolute;
+    top: -8px;
+    left: -3px;
 }
 
 .ladder {
     position: absolute;
-    width: 10px;
-    height: 40px;
-    background: var(--success-color);
-    border-radius: 5px;
+    width: 12px;
+    height: 45px;
+    background: linear-gradient(90deg, #8b4513 0%, #a0522d 50%, #8b4513 100%);
+    border-radius: 2px;
     z-index: 10;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.ladder.rung {
+    position: absolute;
+    width: 20px;
+    height: 2px;
+    background: #654321;
+    left: -4px;
 }
 
 .player-piece {
     position: absolute;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: bold;
     cursor: pointer;
     transition: transform 0.3s ease;
     z-index: 20;
+    border: 2px solid #333;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.4);
 }
 
 .player-piece.player1 {
-    background: var(--error-color);
+    background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
     color: white;
 }
 
 .player-piece.player2 {
-    background: var(--success-color);
+    background: linear-gradient(135deg, #4488ff 0%, #0066cc 100%);
     color: white;
 }
 
@@ -788,19 +835,23 @@ body {
 .dice {
     width: 60px;
     height: 60px;
-    background: white;
-    border: 2px solid var(--primary-color);
-    border-radius: var(--border-radius);
+    background: linear-gradient(135deg, #f8f8f8 0%, #e0e0e0 100%);
+    border: 3px solid #333;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
+    font-weight: bold;
     cursor: pointer;
-    transition: all var(--transition-speed) ease;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3), inset 0 2px 4px rgba(0,0,0,0.2);
+    color: #333;
 }
 
 .dice:hover {
     transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4), inset 0 2px 4px rgba(0,0,0,0.2);
 }
 
 .dice.rolling {
@@ -808,11 +859,11 @@ body {
 }
 
 @keyframes roll {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(180deg); }
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.05); }
 }
 
-/* Chess Specific */
+/* Chess Specific - Classic wooden board with Staunton pieces */
 .chess-board {
     display: grid;
     grid-template-columns: repeat(8, 1fr);
@@ -820,61 +871,64 @@ body {
     width: 400px;
     height: 400px;
     margin: 0 auto;
-    border: 2px solid var(--primary-color);
-    border-radius: var(--border-radius);
+    border: 4px solid #5d4037;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.5);
 }
 
 .chess-cell {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2rem;
+    font-size: 2.2rem;
     cursor: pointer;
     position: relative;
 }
 
 .chess-cell.light {
-    background: #f0d9b5;
+    background: #f5e6d3;
 }
 
 .chess-cell.dark {
-    background: #b58863;
+    background: #8b6b4a;
 }
 
 .chess-cell.selected {
-    background: var(--accent-color);
+    background: rgba(255,215,0,0.4);
+    box-shadow: inset 0 0 10px rgba(255,215,0,0.6);
 }
 
 .chess-cell.possible-move {
-    background: rgba(0, 255, 0, 0.3);
+    background: rgba(0, 180, 0, 0.2);
 }
 
 .chess-cell.possible-move::after {
     content: '';
     position: absolute;
-    width: 20px;
-    height: 20px;
-    background: rgba(0, 255, 0, 0.5);
+    width: 15px;
+    height: 15px;
+    background: rgba(0, 180, 0, 0.4);
     border-radius: 50%;
 }
 
 .chess-piece {
     cursor: pointer;
     transition: transform 0.2s ease;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .chess-piece:hover {
-    transform: scale(1.2);
+    transform: scale(1.3);
+    z-index: 10;
 }
 
 .chess-piece.white {
-    color: white;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    color: #f8f8f8;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
 }
 
 .chess-piece.black {
-    color: black;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+    color: #2c2c2c;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.4);
 }
 
 .chess-info {
